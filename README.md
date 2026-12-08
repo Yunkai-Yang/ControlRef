@@ -24,7 +24,7 @@ Weitao Wan,
 Sun Yat-sen University & Beijing Institute of Technology & Tsinghua University
 </p>
 
-<h3 align="center">🎉 Accepted by AAAI 2027</h3>
+<!-- <h3 align="center">🎉 Accepted by AAAI 2027</h3> -->
 
 
 ## Overview
