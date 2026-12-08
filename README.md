@@ -49,7 +49,7 @@ conda activate control_ref
 pip install -r requirements.txt
 ```
 
-## 📥 Model Checkpoints Preparation
+## 📥 Pretrained Model Preparation
 
 ```bash
 modelscope download black-forest-labs/FLUX.2-klein-9B --local_dir flux2_klein_9b
