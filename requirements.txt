@@ -1,0 +1,13 @@
+transformers
+diffusers
+datasets
+peft
+accelerate
+opencv-python
+ipdb
+optimum-quanto
+protobuf
+sentencepiece
+xformers
+deepspeed
+modelscope
