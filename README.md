@@ -24,7 +24,7 @@ Weitao Wan,
 Sun Yat-sen University & Beijing Institute of Technology & Tsinghua University
 </p>
 
-<h3>🎉 Accepted by AAAI 2027</h3>
+<h3 align="center">🎉 Accepted by AAAI 2027</h3>
 
 
 ## Overview
@@ -33,7 +33,7 @@ Sun Yat-sen University & Beijing Institute of Technology & Tsinghua University
   <img src="assets/overview.png" height="90%">
 </p>
 
-ControlRef contains two complementary components:
+**ControlRef** contains two complementary components:
 
 1. **UILC Attention Mask.** Regulates interactions among layout, reference, and image tokens to reduce inter-instance interference and ensure accurate instance-region binding.
 2. **Anchored 4D-RoPE.** Spatially anchors reference tokens to target regions and introduces an additional positional axis to preserve spatial and frequency information without redundant canvas padding.
@@ -60,16 +60,15 @@ modelscope download black-forest-labs/FLUX.2-klein-9B --local_dir flux2_klein_9b
 
 Download the [IMIG-100K](https://huggingface.co/datasets/ruihangxu/IMIG-100K) dataset from Hugging Face and follow the provided extraction script to extract the dataset into the `imig_100k/` directory.
 
-## 🚀 SFT
+
+## 🚀 SFT Training
 
 ```bash
 sh train_scripts/sft_train.sh
 ```
 
 
-## 🚀 DPO
-
-## DPO Training
+## 🚀 DPO Training
 
 Before starting DPO training, you must complete SFT training, as DPO is initialized from the SFT weights.
 
