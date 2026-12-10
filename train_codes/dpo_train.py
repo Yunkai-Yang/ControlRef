@@ -32,7 +32,7 @@ from src.datasets.IMIG_dpo import IMIGDataset, collate_fn
 from src.utils.flux2.vectorize import load_flux2_text_processer, encode_prompt, process_region_text
 from src.models.flux2.model import Flux2VariantTransformer
 from src.utils.flux2.warper import image_processor_warper
-from src.utils.utils import preserve_requires_grad, process_ref_images, load_transformer_config
+from src.utils.utils import process_ref_images, load_transformer_config
 from src.utils.lora import lora_modules_injection
 from src.utils.dpo.copy import tensor_copy
 
@@ -182,9 +182,15 @@ def main(args, gradient_accumulation_steps):
         lora_rank=args.lora_rank,
     )
 
-    with preserve_requires_grad(transformer):
-        transformer.set_adapters(
-            ["layout", "default", "ref", "layout_ref", "default_ref", "ref_ref"]
+    transformer.set_adapters(
+        ["layout", "default", "ref", "layout_ref", "default_ref", "ref_ref"]
+    )
+    
+    trainable_adapters = {"layout", "default", "ref"}
+    for name, param in transformer.named_parameters():
+        param.requires_grad_(
+            "lora_" in name
+            and any(a in name.split(".") for a in trainable_adapters)
         )
 
     transformer = Flux2VariantTransformer(

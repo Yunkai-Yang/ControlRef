@@ -33,7 +33,7 @@ from src.datasets.IMIG import IMIGDataset, collate_fn
 from src.utils.flux2.vectorize import load_flux2_text_processer, encode_prompt, process_region_text
 from src.models.flux2.model import Flux2VariantTransformer
 from src.utils.flux2.warper import image_processor_warper
-from src.utils.utils import preserve_requires_grad, process_ref_images
+from src.utils.utils import process_ref_images
 
 
 logger = get_logger(__name__, log_level="INFO")
@@ -184,13 +184,14 @@ def main(args, gradient_accumulation_steps):
     )
     transformer.add_adapter(backbone_lora_config, adapter_name='default')
 
-    with preserve_requires_grad(transformer):
-        transformer.set_adapters(["layout", "default", "ref"])
+    transformer.set_adapters(["layout", "default", "ref"])
+
+    for name, param in transformer.named_parameters():
+        param.requires_grad_("lora_" in name)
 
     transformer = Flux2VariantTransformer(
         transformer, use_cond=True
     ).to(_device, dtype=weight_dtype)
-    
     transformer.layout_embbedder.requires_grad_(True)
     
     # Preprocessing the datasets.
